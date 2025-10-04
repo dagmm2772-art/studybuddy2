@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StudyBuddy — Free Study GPT</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- pdf.js (for extracting text from PDFs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.337/pdf.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>StudyBuddy</h1>
+    <p>A free in-browser study assistant — paste notes, summarize, make flashcards & quizzes.</p>
+  </header>
+
+  <main>
+    <section class="input-area">
+      <h2>1) Add your notes</h2>
+      <textarea id="notes" placeholder="Paste text here..." rows="10"></textarea>
+      <div class="file-row">
+        <input type="file" id="fileInput" accept=".txt,.pdf" />
+        <button id="loadFileBtn">Load file</button>
+      </div>
+      <div class="controls">
+        <label>Summary length:
+          <select id="summaryLength">
+            <option value="3">Short (3 sentences)</option>
+            <option value="6" selected>Medium (6 sentences)</option>
+            <option value="10">Long (10 sentences)</option>
+          </select>
+        </label>
+        <label>Number of flashcards:
+          <input id="numFlash" type="number" min="3" max="30" value="8" />
+        </label>
+        <button id="processBtn" class="primary">Generate ≥ Summary & Cards</button>
+      </div>
+    </section>
+
+    <section class="outputs">
+      <div class="card">
+        <h3>Summary</h3>
+        <div id="summary"></div>
+      </div>
+
+      <div class="card">
+        <h3>Flashcards</h3>
+        <div id="flashcards"></div>
+        <div class="study-controls">
+          <button id="startStudy">Start Flashcard Study</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quizzes (Cloze)</h3>
+        <div id="quizzes"></div>
+        <div class="study-controls">
+          <button id="startQuiz">Start Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="studyModal" class="modal hidden">
+      <div class="modal-content">
+        <button class="close" id="closeStudy">✕</button>
+        <div id="studyArea"></div>
+      </div>
+    </section>
+
+    <footer>
+      <small>StudyBuddy — free & local. Want me to add spaced repetition, export to Anki, or connect a free model (Hugging Face)? Ask and I’ll add it.</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
